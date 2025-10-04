@@ -5,65 +5,61 @@ function draw(){
     if (canvas.getContext){
         const ctx = canvas.getContext("2d");
 
-        //Trazo de lineas y figuras
-        //ctx.fillStyle = "green";
-        //ctx.fillRect(10, 10, 100, 100)
+        //------------------------------------
+        //Rectángulos
+        ctx.fillStyle = "green";
+        ctx.fillRect(20, 20, 100, 100);
+
+        ctx.fillRect(150, 20, 100, 100);
+        ctx.clearRect(170, 40, 60, 60);
+        ctx.strokeRect(175, 45, 50, 50);
 
         //------------------------------------
-        //Trazo de rectangulo
-        /*ctx.fillRect(25, 25, 100, 100);
-        ctx.clearRect(45, 45, 60, 60);
-        ctx.strokeRect(50, 50, 50, 50);*/
-
-
-        //------------------------------------
-        //Traso de triangulo
-        /*ctx.beginPath();
-        ctx.moveTo(75, 50);
-        ctx.lineTo(100, 75);
-        ctx.lineTo(100, 25);
-        ctx.fill();*/
-
-        //------------------------------------
-        //Trazo de Happy face
-        /*ctx.beginPath();
-        ctx.arc(75, 75, 50, 0, Math.PI * 2, true); // Círculo externo
-        ctx.moveTo(110, 75);
-        ctx.arc(75, 75, 35, 0, Math.PI, false); // Boca (en el sentido de las agujas del reloj)
-        ctx.moveTo(65, 65);
-        ctx.arc(60, 65, 5, 0, Math.PI * 2, true); // Ojo izquierdo
-        ctx.moveTo(95, 65);
-        ctx.arc(90, 65, 5, 0, Math.PI * 2, true); // Ojo derecho
-        ctx.stroke();*/
-
-        //------------------------------------
-        //Trazo de Lineas
-        /* Triángulo relleno
+        //Triángulo
         ctx.beginPath();
-        ctx.moveTo(25, 25);
-        ctx.lineTo(105, 25);
-        ctx.lineTo(25, 105);
+        ctx.moveTo(300, 50);
+        ctx.lineTo(350, 100);
+        ctx.lineTo(350, 0);
         ctx.fill();
 
-        // Triángulo contorneado
+        //------------------------------------
+        //Happy face
         ctx.beginPath();
-        ctx.moveTo(125, 125);
-        ctx.lineTo(125, 45);
-        ctx.lineTo(45, 125);
-        ctx.closePath();
-        ctx.stroke();*/
+        ctx.arc(500, 80, 50, 0, Math.PI * 2, true); 
+        ctx.moveTo(535, 80);
+        ctx.arc(500, 80, 35, 0, Math.PI, false); 
+        ctx.moveTo(490, 65);
+        ctx.arc(485, 65, 5, 0, Math.PI * 2, true); 
+        ctx.moveTo(515, 65);
+        ctx.arc(510, 65, 5, 0, Math.PI * 2, true); 
+        ctx.stroke();
 
         //------------------------------------
-        //Trazo de Arcos
-        /*for (let i = 0; i < 4; i++) {
+        //Líneas y triángulos
+        ctx.beginPath();
+        ctx.moveTo(50, 200);
+        ctx.lineTo(130, 200);
+        ctx.lineTo(50, 280);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(200, 280);
+        ctx.lineTo(200, 200);
+        ctx.lineTo(120, 280);
+        ctx.closePath();
+        ctx.stroke();
+
+        //------------------------------------
+        //Arcos
+        for (let i = 0; i < 4; i++) {
             for (let j = 0; j < 3; j++) {
                 ctx.beginPath();
-                const x = 25 + j * 50; // Coordenada x
-                const y = 25 + i * 50; // Coordenada y
-                const radius = 20; // Radio del Arco
-                const startAngle = 0; // Punto inicial del Círculo
-                const endAngle = Math.PI + (Math.PI * j) / 2; // Punto final del Círculo
-                const counterclockwise = i % 2 !== 0; // En el sentido de las agujas del reloj o en sentido contrario
+                const x = 350 + j * 50; 
+                const y = 200 + i * 50; 
+                const radius = 20; 
+                const startAngle = 0; 
+                const endAngle = Math.PI + (Math.PI * j) / 2; 
+                const counterclockwise = i % 2 !== 0; 
 
                 ctx.arc(x, y, radius, startAngle, endAngle, counterclockwise);
 
@@ -73,90 +69,87 @@ function draw(){
                     ctx.stroke();
                 }
             }
-        }*/
+        }
 
         //------------------------------------
-        //Trazo de Curvas Bézier y cuadráticas
-        /*ctx.beginPath();
-        ctx.moveTo(75, 25);
-        ctx.quadraticCurveTo(25, 25, 25, 62.5);
-        ctx.quadraticCurveTo(25, 100, 50, 100);
-        ctx.quadraticCurveTo(50, 120, 30, 125);
-        ctx.quadraticCurveTo(60, 120, 65, 100);
-        ctx.quadraticCurveTo(125, 100, 125, 62.5);
-        ctx.quadraticCurveTo(125, 25, 75, 25);
-        ctx.stroke();*/
+        //Curvas Bézier
+        ctx.beginPath();
+        ctx.moveTo(100, 350);
+        ctx.quadraticCurveTo(50, 350, 50, 390);
+        ctx.quadraticCurveTo(50, 430, 80, 430);
+        ctx.quadraticCurveTo(80, 450, 60, 455);
+        ctx.quadraticCurveTo(90, 450, 95, 430);
+        ctx.quadraticCurveTo(160, 430, 160, 390);
+        ctx.quadraticCurveTo(160, 350, 100, 350);
+        ctx.stroke();
 
         //------------------------------------
-        //Trazo de Combinaciones de líneas y figuras
-        roundedRect(ctx, 12, 12, 150, 150, 15);
-        roundedRect(ctx, 19, 19, 150, 150, 9);
-        roundedRect(ctx, 53, 53, 49, 33, 10);
-        roundedRect(ctx, 53, 119, 49, 16, 6);
-        roundedRect(ctx, 135, 53, 49, 33, 10);
-        roundedRect(ctx, 135, 119, 25, 49, 10);
+        //Combinaciones de figuras
+        roundedRect(ctx, 300, 350, 150, 150, 15);
+        roundedRect(ctx, 310, 360, 150, 150, 9);
+        roundedRect(ctx, 340, 400, 49, 33, 10);
+        roundedRect(ctx, 340, 460, 49, 16, 6);
+        roundedRect(ctx, 420, 400, 49, 33, 10);
+        roundedRect(ctx, 420, 460, 25, 49, 10);
 
         ctx.beginPath();
-        ctx.arc(37, 37, 13, Math.PI / 7, -Math.PI / 7, false);
-        ctx.lineTo(31, 37);
+        ctx.arc(325, 375, 13, Math.PI / 7, -Math.PI / 7, false);
+        ctx.lineTo(319, 375);
         ctx.fill();
 
         for (let i = 0; i < 8; i++) {
-            ctx.fillRect(51 + i * 16, 35, 4, 4);
+            ctx.fillRect(340 + i * 16, 370, 4, 4);
         }
 
         for (i = 0; i < 6; i++) {
-             ctx.fillRect(115, 51 + i * 16, 4, 4);
+             ctx.fillRect(405, 390 + i * 16, 4, 4);
         }
 
         for (i = 0; i < 8; i++) {
-            ctx.fillRect(51 + i * 16, 99, 4, 4);
+            ctx.fillRect(340 + i * 16, 435, 4, 4);
         }
 
         ctx.beginPath();
-        ctx.moveTo(83, 116);
-        ctx.lineTo(83, 102);
-        ctx.bezierCurveTo(83, 94, 89, 88, 97, 88);
-        ctx.bezierCurveTo(105, 88, 111, 94, 111, 102);
-        ctx.lineTo(111, 116);
-        ctx.lineTo(106.333, 111.333);
-        ctx.lineTo(101.666, 116);
-        ctx.lineTo(97, 111.333);
-        ctx.lineTo(92.333, 116);
-        ctx.lineTo(87.666, 111.333);
-        ctx.lineTo(83, 116);
+        ctx.moveTo(375, 450);
+        ctx.lineTo(375, 440);
+        ctx.bezierCurveTo(375, 430, 385, 420, 395, 420);
+        ctx.bezierCurveTo(405, 420, 415, 430, 415, 440);
+        ctx.lineTo(415, 450);
+        ctx.lineTo(410, 445);
+        ctx.lineTo(405, 450);
+        ctx.lineTo(400, 445);
+        ctx.lineTo(395, 450);
+        ctx.lineTo(390, 445);
+        ctx.lineTo(385, 450);
+        ctx.lineTo(375, 450);
         ctx.fill();
 
         ctx.fillStyle = "white";
         ctx.beginPath();
-        ctx.moveTo(91, 96);
-        ctx.bezierCurveTo(88, 96, 87, 99, 87, 101);
-        ctx.bezierCurveTo(87, 103, 88, 106, 91, 106);
-        ctx.bezierCurveTo(94, 106, 95, 103, 95, 101);
-        ctx.bezierCurveTo(95, 99, 94, 96, 91, 96);
-        ctx.moveTo(103, 96);
-        ctx.bezierCurveTo(100, 96, 99, 99, 99, 101);
-        ctx.bezierCurveTo(99, 103, 100, 106, 103, 106);
-        ctx.bezierCurveTo(106, 106, 107, 103, 107, 101);
-        ctx.bezierCurveTo(107, 99, 106, 96, 103, 96);
+        ctx.moveTo(390, 425);
+        ctx.bezierCurveTo(387, 425, 386, 428, 386, 430);
+        ctx.bezierCurveTo(386, 433, 387, 436, 390, 436);
+        ctx.bezierCurveTo(393, 436, 394, 433, 394, 430);
+        ctx.bezierCurveTo(394, 428, 393, 425, 390, 425);
+        ctx.moveTo(405, 425);
+        ctx.bezierCurveTo(402, 425, 401, 428, 401, 430);
+        ctx.bezierCurveTo(401, 433, 402, 436, 405, 436);
+        ctx.bezierCurveTo(408, 436, 409, 433, 409, 430);
+        ctx.bezierCurveTo(409, 428, 408, 425, 405, 425);
         ctx.fill();
 
         ctx.fillStyle = "black";
         ctx.beginPath();
-        ctx.arc(101, 102, 2, 0, Math.PI * 2, true);
+        ctx.arc(404, 431, 2, 0, Math.PI * 2, true);
         ctx.fill();
 
         ctx.beginPath();
-        ctx.arc(89, 102, 2, 0, Math.PI * 2, true);
+        ctx.arc(392, 431, 2, 0, Math.PI * 2, true);
         ctx.fill();
-
-
     }
-
 }
 
-// Una función auxiliar para dibujar un rectángulo con esquinas redondeadas.
-
+//Rectángulo con esquinas redondeadas
 function roundedRect(ctx, x, y, width, height, radius) {
     ctx.beginPath();
     ctx.moveTo(x, y + radius);
